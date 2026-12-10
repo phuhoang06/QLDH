@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.pyc
+__pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/
+# Hồ sơ trình duyệt chứa Phiên Zalo: là bí mật (Q-SEC-2)
+reader/profile/
+*.profile/
+.claude/
+*.egg-info/
