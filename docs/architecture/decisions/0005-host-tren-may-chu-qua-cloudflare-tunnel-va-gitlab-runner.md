@@ -8,7 +8,15 @@
 
 Mã nguồn nằm trên GitLab. Đã có máy chủ Ubuntu chạy `reader` ([ADR 0004](0004-reader-chay-tren-may-chu-ubuntu-khong-man-hinh.md)). Chủ shop sở hữu tên miền `musongoku.id.vn` và muốn dùng tên phụ `qldhv2`.
 
+## Các lựa chọn
+
+1. **Máy chủ Ubuntu sẵn có**: container Docker phát qua Cloudflare Tunnel, CI/CD bằng GitLab Runner trên chính máy này.
+2. Giữ GitHub Pages và GitHub Actions (quyết định ban đầu): mã nguồn đã nằm trên GitLab nên phải đồng bộ qua lại hai nơi, và không dùng được tên miền của chủ shop mà vẫn giữ HTTPS đơn giản.
+3. Thuê dịch vụ host riêng: tốn thêm chi phí và thêm một nơi giữ bí mật, trong khi đã có máy chủ.
+
 ## Quyết định
+
+Chọn **1**.
 
 - **Không dùng GitHub Pages** và GitHub Actions nữa.
 - **CI/CD**: GitLab CI/CD. GitLab Runner cài trên máy chủ Ubuntu; job triển khai chạy tại đây.

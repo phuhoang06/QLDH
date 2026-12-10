@@ -30,6 +30,19 @@ Sơ đồ ngữ cảnh và các khối: [ctv-messages/2.design.md](../specs/ctv-
 
 Zalo Reader và Màn hình quản lý không gọi nhau; chúng chỉ gặp nhau qua cơ sở dữ liệu. Chi tiết ở [ctv-messages/2.design.md §2](../specs/ctv-messages/2.design.md#2-các-khối-c4-mức-2).
 
+## 7. Triển khai
+
+Một máy chủ Ubuntu giữ bốn vai. Chi tiết ở [ctv-messages/2.design.md §3.4 và §9](../specs/ctv-messages/2.design.md#34-nơi-chạy-reader).
+
+| Vai | Chạy bằng | Ghi chú |
+|---|---|---|
+| Zalo Reader | Dịch vụ hệ thống, tự bật lại | Giữ hồ sơ trình duyệt Zalo và tệp biến môi trường; chỉ tài khoản chạy dịch vụ đọc được ([ADR 0004](decisions/0004-reader-chay-tren-may-chu-ubuntu-khong-man-hinh.md)) |
+| Màn hình quản lý | Container Docker, cổng 3003 chỉ nghe `127.0.0.1` | Triển khai từ GitLab CI/CD ([ADR 0005](decisions/0005-host-tren-may-chu-qua-cloudflare-tunnel-va-gitlab-runner.md)) |
+| Cloudflare Tunnel | `cloudflared`, dịch vụ hệ thống | Trỏ `qldhv2.musongoku.id.vn` tới cổng 3003; không mở cổng vào từ Internet |
+| GitLab Runner | Tài khoản hệ thống riêng | Không có quyền vào thư mục của Zalo Reader ([R-10](risks.md)) |
+
+Cơ sở dữ liệu và kho ảnh nằm ngoài máy chủ, trên Supabase.
+
 ## 9. Quyết định
 
 Thư mục [decisions/](decisions/) chứa ADR:
