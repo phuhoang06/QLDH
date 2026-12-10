@@ -18,4 +18,4 @@ cd reader && python -m venv .venv && .venv/bin/pip install -e ".[dev]" && playwr
 SUPABASE_URL=... SUPABASE_SERVICE_KEY=... ZALO_GROUP_NAME="Tên nhóm" python -m zalo_reader.cli
 ```
 
-Kiểm thử: `npm test` (app), `pytest` (reader). Mọi pull request chạy CI ở [.github/workflows](.github/workflows).
+Kiểm thử: `npm test` (app), `pytest` (reader), `scripts/integration.sh` (tích hợp trên Supabase local, cần Docker). Mọi pull request chạy CI ở [.github/workflows](.github/workflows).
