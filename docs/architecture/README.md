@@ -8,7 +8,8 @@ Xem [bản đồ sản phẩm](../specs/README.md). Hiện có một capability:
 
 ## 2. Ràng buộc
 
-- Ứng dụng web chạy tĩnh trên GitHub Pages: không có máy chủ riêng cho giao diện.
+- Ứng dụng web là gói tĩnh, đóng gói thành container Docker chạy trên máy chủ Ubuntu (cổng 3003), phát ra ngoài qua Cloudflare Tunnel tại `https://qldhv2.musongoku.id.vn` ([ADR 0005](decisions/0005-host-tren-may-chu-qua-cloudflare-tunnel-va-gitlab-runner.md)); không dùng GitHub Pages.
+- Mã nguồn và CI/CD nằm trên GitLab; GitLab Runner cài trên cùng máy chủ Ubuntu.
 - Zalo Reader chạy trên máy chủ Ubuntu không có desktop ([ADR 0004](decisions/0004-reader-chay-tren-may-chu-ubuntu-khong-man-hinh.md)).
 - Cơ sở dữ liệu là Supabase.
 - Nguồn tin là các nhóm Zalo chủ shop chọn, không có cách đọc chính thức; đọc qua Zalo Web ([ADR 0001](decisions/0001-doc-zalo-bang-playwright-tren-zalo-web.md), [R-1](risks.md)).
@@ -21,7 +22,7 @@ Ba thành phần chính:
 
 - **Zalo Reader**: dùng Playwright mở Zalo Web, lấy mã QR đăng nhập gửi lên màn hình quản lý để chủ shop quét, rồi đọc tin nhắn từ các nhóm Zalo trong danh sách cấu hình và lưu vào cơ sở dữ liệu.
 - **Cơ sở dữ liệu**: Supabase.
-- **Màn hình quản lý**: ứng dụng ReactJS host trên GitHub Pages, hiển thị các luồng của ctv cho chủ shop.
+- **Màn hình quản lý**: ứng dụng ReactJS phát từ máy chủ Ubuntu qua Cloudflare Tunnel, hiển thị các luồng của ctv cho chủ shop.
 
 Sơ đồ ngữ cảnh và các khối: [ctv-messages/2.design.md](../specs/ctv-messages/2.design.md).
 
@@ -37,6 +38,7 @@ Thư mục [decisions/](decisions/) chứa ADR:
 - [0002](decisions/0002-reader-tu-phuc-hoi-chi-bao-khi-can-dang-nhap-lai.md): Zalo Reader tự phục hồi, chỉ thông báo khi cần đăng nhập lại.
 - [0003](decisions/0003-gui-ma-qr-len-man-hinh-quan-ly.md): gửi mã QR đăng nhập Zalo lên màn hình quản lý.
 - [0004](decisions/0004-reader-chay-tren-may-chu-ubuntu-khong-man-hinh.md): Zalo Reader chạy trên máy chủ Ubuntu không có màn hình.
+- [0005](decisions/0005-host-tren-may-chu-qua-cloudflare-tunnel-va-gitlab-runner.md): host ứng dụng trên máy chủ qua Cloudflare Tunnel, CI/CD bằng GitLab Runner.
 
 ## 10. Chất lượng
 
