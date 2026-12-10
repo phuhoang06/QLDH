@@ -1,0 +1,37 @@
+[project]
+name = "zalo-reader"
+version = "0.1.0"
+description = "Đọc tin nhóm Zalo qua Zalo Web và ghi vào Supabase (ctv-messages)"
+requires-python = ">=3.12"
+dependencies = [
+  "playwright>=1.49",
+  "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+zalo-reader = "zalo_reader.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+zalo_reader = ["selectors.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: cần Supabase local đang chạy (xem scripts/integration.sh)"]
+addopts = "-m 'not integration'"
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
