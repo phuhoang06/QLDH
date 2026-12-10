@@ -16,7 +16,7 @@ Dành cho chủ shop. Trang này cho biết sản phẩm sinh ra để làm gì 
 
 ## 3. Luồng sản phẩm
 
-Sơ đồ trả lời: tin nhắn đi từ ctv đến chủ shop như thế nào. Hộp xanh nhạt do repo này xây, hộp xám nét đứt nằm ngoài repo, hình người là người dùng.
+Sơ đồ trả lời: tin nhắn đi từ ctv đến chủ shop như thế nào. Hộp xanh đậm do repo này xây, hộp xám nét đứt nằm ngoài repo, hình người là người dùng.
 
 ```mermaid
 usecase-beta
