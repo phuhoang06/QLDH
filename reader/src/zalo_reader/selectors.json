@@ -1,0 +1,21 @@
+{
+  "url": "https://chat.zalo.me/",
+  "login_qr": "div.qrcode img, .qr-container img, .qrcode canvas",
+  "logged_in": "#conversationList",
+  "conversation_item": "#conversationList .msg-item",
+  "conversation_id_attr": "anim-data-id",
+  "conversation_title": ".conv-item-title__name, .truncate",
+  "search_input": "#contact-search-input",
+  "message_container": "#messageViewContainer",
+  "message": "[id^=\"bb_msg_id_\"]",
+  "sender_name": ".message-sender-name-content",
+  "self_class": "me",
+  "text": ".text-message__container, .text",
+  "kinds": {
+    "image": ".image-message__container img, .zimg-el",
+    "file": ".file-message__container",
+    "voice": ".voice-message__container",
+    "video": ".video-message__container",
+    "sticker": ".sticker-message__container, .sticker"
+  }
+}
