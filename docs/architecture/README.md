@@ -9,7 +9,8 @@ Xem [bản đồ sản phẩm](../specs/README.md). Hiện có một capability:
 ## 2. Ràng buộc
 
 - Ứng dụng web là gói tĩnh, đóng gói thành container Docker chạy trên máy chủ Ubuntu (cổng 3003), phát ra ngoài qua Cloudflare Tunnel tại `https://qldhv2.musongoku.id.vn` ([ADR 0005](decisions/0005-host-tren-may-chu-qua-cloudflare-tunnel-va-gitlab-runner.md)); không dùng GitHub Pages.
-- Mã nguồn và CI/CD nằm trên GitLab; GitLab Runner cài trên cùng máy chủ Ubuntu.
+- Mã nguồn và CI/CD nằm trên GitLab. Runner riêng trên máy chủ Ubuntu chỉ chạy job triển khai `app`; kiểm thử chạy trên Runner dùng chung của GitLab ([R-10](risks.md)).
+- Supabase local chỉ dùng để kiểm thử (máy dev và Runner dùng chung). Khi chạy thật, `reader` và `app` nối tới Supabase thật bằng địa chỉ và khoá lấy từ biến môi trường; máy chủ không chạy Supabase local.
 - Zalo Reader chạy trên máy chủ Ubuntu không có desktop ([ADR 0004](decisions/0004-reader-chay-tren-may-chu-ubuntu-khong-man-hinh.md)).
 - Cơ sở dữ liệu là Supabase.
 - Nguồn tin là các nhóm Zalo chủ shop chọn, không có cách đọc chính thức; đọc qua Zalo Web ([ADR 0001](decisions/0001-doc-zalo-bang-playwright-tren-zalo-web.md), [R-1](risks.md)).
@@ -39,7 +40,7 @@ Một máy chủ Ubuntu giữ bốn vai. Chi tiết ở [ctv-messages/2.design.m
 | Zalo Reader | Dịch vụ hệ thống, tự bật lại | Giữ hồ sơ trình duyệt Zalo và tệp biến môi trường; chỉ tài khoản chạy dịch vụ đọc được ([ADR 0004](decisions/0004-reader-chay-tren-may-chu-ubuntu-khong-man-hinh.md)) |
 | Màn hình quản lý | Container Docker, cổng 3003 chỉ nghe `127.0.0.1` | Triển khai từ GitLab CI/CD ([ADR 0005](decisions/0005-host-tren-may-chu-qua-cloudflare-tunnel-va-gitlab-runner.md)) |
 | Cloudflare Tunnel | `cloudflared`, dịch vụ hệ thống | Trỏ `qldhv2.musongoku.id.vn` tới cổng 3003; không mở cổng vào từ Internet |
-| GitLab Runner | Tài khoản hệ thống riêng | Không có quyền vào thư mục của Zalo Reader ([R-10](risks.md)) |
+| GitLab Runner | Container, executor Docker, gắn `docker.sock` (tương đương root) | Protected, chỉ chạy job triển khai `app` từ `main`; không chạy kiểm thử hay Supabase local ([R-10](risks.md), [Q-SEC-4](quality/security.md)) |
 
 Cơ sở dữ liệu và kho ảnh nằm ngoài máy chủ, trên Supabase.
 
